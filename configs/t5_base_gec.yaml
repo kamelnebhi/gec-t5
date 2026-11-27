@@ -1,0 +1,22 @@
+model_id: google-t5/t5-base
+prefix: "grammar: "
+output_dir: model_saved/t5-base-gec
+seed: 42
+
+data:
+  dataset_id: grammarly/coedit     # filtered to task == "gec"
+  validation_size: 0.05            # carved out of the CoEdIT train split
+  drop_unchanged_ratio: 0.0        # e.g. 0.5 to drop half of the src == tgt pairs
+  max_train_samples: null
+  max_eval_samples: 1000           # generation-based eval is slow; keep it small
+
+max_source_length: 256
+max_target_length: 256
+learning_rate: 1.0e-4              # AdamW; 1e-4 to 3e-4 is a common range for T5 fine-tuning
+train_batch_size: 16
+eval_batch_size: 32
+weight_decay: 0.01
+warmup_ratio: 0.03
+num_epochs: 3
+eval_steps: 1000
+num_beams: 1
