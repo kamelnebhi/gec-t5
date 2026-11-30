@@ -60,7 +60,7 @@ Training on a single 24 GB GPU uses bf16 when it's supported. T5 is numerically 
 
 ## Expected results
 
-Fill in after running:
+> **Status:** experiments in progress. The table below will be filled with measured numbers (no estimates).
 
 | Train data | Eval set | Exact match | BLEU | ERRANT P | ERRANT R | ERRANT F0.5 |
 |---|---|---|---|---|---|---|
